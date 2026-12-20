@@ -6,8 +6,10 @@
 using ImGui_Implbgfx_InitConfig = CGIMBGFX::InitConfig;
 using CGIMBGFX::ImGui_Implbgfx_Init;
 
+#ifndef CGIMBGFX_DISABLE_MULTI_VIEWPORT
 #include "multiViewport.hpp"
 using CGIMBGFX::ImGui_Implbgfx_RendererSupportsMultiViewport;
+#endif
 
 #include "render.hpp"
 using CGIMBGFX::ImGui_Implbgfx_RenderDrawData;

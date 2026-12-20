@@ -6,7 +6,9 @@
 #include "backendData.hpp"
 #include "bgfxConfig.hpp"
 #include "embeddedShader.hpp"
+#ifndef CGIMBGFX_DISABLE_MULTI_VIEWPORT
 #include "multiViewport.hpp"
+#endif
 
 namespace CGIMBGFX {
     typedef uint8_t u8;
@@ -77,7 +79,9 @@ namespace CGIMBGFX {
     //Multi-viewport support
         backendData->renderToFrameBuffer = config.renderToFrameBuffer;
         if (!bgfx::isValid(config.renderToFrameBuffer)) {
+#ifndef CGIMBGFX_DISABLE_MULTI_VIEWPORT
             if (config.enableMultiViewport) internal::initMultiViewport();
+#endif
         }
         else bgfx::setViewFrameBuffer(config.startingViewId, config.renderToFrameBuffer);
         backendData->platformBridge = config.platformBridge;
